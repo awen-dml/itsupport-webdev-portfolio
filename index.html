@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Awen — Web Developer &amp; IT Support Specialist</title>
-<meta name="description" content="Portfolio profesional Awen, Web Developer (PHP/Laravel) & IT Support Specialist berbasis di Kendari, Indonesia. Membangun aplikasi web dan menjaga keandalan infrastruktur IT.">
+<meta name="description" content="Portfolio profesional Awen, Web Developer (PHP/Laravel) &amp; IT Support Specialist berbasis di Kendari, Indonesia. Membangun aplikasi web dan menjaga keandalan infrastruktur IT.">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://awendev.online/">
 <link rel="icon" href="assets/img/awen.ico" type="image/x-icon">
 
@@ -21,12 +22,13 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Awen — Web Developer &amp; IT Support Specialist">
-<meta name="twitter:description" content="Web Developer (PHP/Laravel) & IT Support Specialist di Kendari, Indonesia.">
+<meta name="twitter:description" content="Web Developer (PHP/Laravel) &amp; IT Support Specialist di Kendari, Indonesia.">
 <meta name="twitter:image" content="https://awendev.online/assets/img/og-cover.jpg">
 
+<!-- Fonts (2K-Aakaash typographic hierarchy) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
 <script>
   (function () {
@@ -34,7 +36,11 @@
     d.classList.add('js');
     try {
       var t = localStorage.getItem('awen-theme');
-      if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+      if (t === 'light' || t === 'dark') {
+        d.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#000000');
+      }
     } catch (e) {}
   })();
 </script>
@@ -43,50 +49,52 @@
 </head>
 <body>
 
-<!-- Luxury Editorial Preloader -->
-<div id="site-loader" aria-hidden="true">
-  <div class="loader__content">
-    <span class="loader__brand">AWENDEV</span>
-    <span class="loader__sub">WAIT A SECOND...</span>
-    <div class="loader__bar-wrap">
-      <div class="loader__bar"></div>
-    </div>
-  </div>
+<!-- Minimal Typographic Preloader (mirrors 2K splash) -->
+<div class="preloader" id="site-loader" aria-hidden="true">
+  <span class="preloader__char" style="animation-delay:0ms">A</span>
+  <span class="preloader__char" style="animation-delay:45ms">W</span>
+  <span class="preloader__char" style="animation-delay:90ms">E</span>
+  <span class="preloader__char" style="animation-delay:135ms">N</span>
+  <span class="preloader__char" style="animation-delay:180ms">D</span>
+  <span class="preloader__char" style="animation-delay:225ms">E</span>
+  <span class="preloader__char" style="animation-delay:270ms">V</span>
 </div>
 
 <a class="skip-link" href="#main">Lompat ke konten utama</a>
 
-<!-- Fixed Vertical Editorial Gridlines -->
-<div class="editorial-gridlines" aria-hidden="true">
-  <span></span><span></span><span></span><span></span>
-</div>
-
 <!-- ============================================================
-     HEADER
+     NAVBAR (mirrors 2K .flex-block)
      ============================================================ -->
-<header class="site-header">
-  <div class="header__inner">
+<header class="navbar">
+  <div class="navbar__inner">
     <a class="brand" href="#home" aria-label="Awen — Kembali ke atas">AWENDEV</a>
-
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
-      <span></span><span></span><span></span>
-    </button>
 
     <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#work">Proyek</a></li>
-        <li><a class="nav__link" href="#services">Layanan</a></li>
         <li><a class="nav__link" href="#about">Tentang</a></li>
+        <li><a class="nav__link" href="#services">Layanan</a></li>
+        <li><a class="nav__link" href="#work">Proyek</a></li>
         <li><a class="nav__link" href="#experience">Pengalaman</a></li>
-        <li><a class="nav__link" href="#contact">Kontak</a></li>
+        <li><a class="nav__link" href="blog/index.html">Blog</a></li>
       </ul>
     </nav>
 
-    <div class="header__actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ganti tema">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.172-6.828l-1.414 1.414m-9.9 9.9l-1.414 1.414m0-12.728l1.414 1.414m9.9 9.9l1.414 1.414"/>
+    <div class="navbar__right">
+      <span class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Siap untuk Kerja</span>
+      </span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode terang">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
         </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a class="btn-pill navbar__cta" href="#contact">Hubungi Saya</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </div>
@@ -95,353 +103,323 @@
 <main id="main">
 
   <!-- ============================================================
-     HERO
-     ============================================================ -->
+       HERO (mirrors 2K .section / .hero-section)
+       ============================================================ -->
   <section class="hero" id="home" aria-labelledby="hero-title">
-    <div class="hero__grid">
-      <div class="hero__content reveal">
-        <p class="hero__eyebrow">
-          Kendari, Indonesia — Siap untuk Kerja
-        </p>
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Kendari, Indonesia — Siap untuk Kerja</p>
+
+      <div class="hero__display-wrap">
         <h1 class="hero__title" id="hero-title">
-          Web Development<br>
-          <em>&amp; IT Support.</em>
+          Web<br>Development<br>&amp; IT Support
         </h1>
-        <p class="hero__lead">
-          Saya Awen. Membantu bisnis membangun website, aplikasi web, dan menjaga sistem IT operasional tetap berjalan dengan andal.
-        </p>
-        <div class="hero__cta-group">
-          <a class="btn-editorial" href="#work">Lihat Proyek ↓</a>
-          <a class="btn-editorial btn-editorial--outline" href="#contact">Hubungi Saya</a>
+        <span class="hero__accent" aria-hidden="true">AwenDEV</span>
+      </div>
+
+      <p class="hero__lead">
+        Saya Awen. Membantu bisnis membangun website, aplikasi web, dan menjaga sistem IT operasional tetap berjalan dengan andal.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn-pill" href="#work">Lihat Proyek ↓</a>
+        <a class="btn-link" href="#contact">Hubungi Saya</a>
+      </div>
+
+      <div class="hero__stats" aria-label="Ringkasan profil">
+        <div>
+          <span class="stat__num">2+</span>
+          <span class="stat__label">Tahun Pengalaman</span>
+        </div>
+        <div>
+          <span class="stat__num">IT</span>
+          <span class="stat__label">Operasional Industri</span>
+        </div>
+        <div>
+          <span class="stat__num">PHP</span>
+          <span class="stat__label">Laravel &amp; Sistem</span>
+        </div>
+        <div>
+          <span class="stat__num">ID</span>
+          <span class="stat__label">Berbasis di Kendari</span>
         </div>
       </div>
-      <div class="hero__3d-bg" aria-hidden="true">
-        <canvas id="hero-canvas"></canvas>
-        <svg class="hero__orbit-label" viewBox="0 0 200 200">
-          <defs>
-            <path id="hero-orbit-path" d="M 100,100 m -82,0 a 82,82 0 1,1 164,0 a 82,82 0 1,1 -164,0"></path>
-          </defs>
-          <text>
-            <textPath href="#hero-orbit-path">AWENDEV · WEB DEVELOPER · IT SUPPORT · AWENDEV · WEB DEVELOPER · IT SUPPORT · </textPath>
-          </text>
-        </svg>
-      </div>
-    </div>
-
-    <div class="hero__footer-meta reveal">
-      <div class="hero__stat-item">
-        <span class="hero__stat-num">2+</span>
-        <span class="hero__stat-label">Tahun Pengalaman</span>
-      </div>
-      <div class="hero__stat-item">
-        <span class="hero__stat-num">IT</span>
-        <span class="hero__stat-label">Operasional Industri</span>
-      </div>
-      <div class="hero__stat-item">
-        <span class="hero__stat-num">PHP</span>
-        <span class="hero__stat-label">Laravel &amp; Sistem</span>
-      </div>
-      <div class="hero__stat-item">
-        <span class="hero__stat-num">ID</span>
-        <span class="hero__stat-label">Berbasis di Kendari</span>
-      </div>
     </div>
   </section>
 
   <!-- ============================================================
-     TENTANG SAYA (ABOUT)
-     ============================================================ -->
-  <section class="section-editorial" id="about" aria-labelledby="about-title">
-    <div class="section-header reveal">
-      <div>
-        <span class="section-subtitle">Profil &amp; Keahlian</span>
-        <h2 class="section-title" id="about-title">Tentang Saya</h2>
-      </div>
-      <span class="editorial-label">IT Staff &amp; Web Developer</span>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-portrait reveal">
-        <img src="assets/img/og-cover.jpg" alt="Foto Awen" loading="lazy" width="600" height="750">
+       STATEMENT + TENTANG + LAYANAN UTAMA (mirrors 2K .flex-block-3 & 3-col grid)
+       ============================================================ -->
+  <section class="statement-section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="statement-quote-wrap reveal">
+        <h2 class="statement-quote" id="about-title">
+          Pengalaman menangani kendala teknis di lapangan melengkapi solusi perangkat lunak yang andal.
+        </h2>
       </div>
 
-      <div class="about-text-column reveal">
-        <p>
-          Saya Awen, seorang praktisi IT yang bekerja di lingkungan industri manufaktur di Kendari, Indonesia. Fokus harian saya mencakup pemeliharaan perangkat, troubleshooting jaringan, serta memastikan kelancaran operasional teknologi perusahaan.
-        </p>
-        <blockquote class="quote-box">
-          "Pengalaman menangani kendala teknis di lapangan secara langsung melengkapi kemampuan saya dalam merancang dan membangun solusi perangkat lunak yang andal."
-        </blockquote>
-        <p>
-          Sebelumnya, saya berpengalaman sebagai <strong>Laravel Programmer</strong> di CV Techno's Studio (2023–2025), mengembangkan berbagai aplikasi web, landing page, sistem administrasi, serta melakukan deployment sistem.
-        </p>
-      </div>
-    </div>
-  </section>
+      <div class="trio-grid" id="services">
+        <!-- Kolom 1: Profil & Foto Awen (mirrors 2K .cell-2) -->
+        <div class="portrait-col reveal">
+          <div class="portrait-frame">
+            <img src="assets/img/awen.png" alt="Potret Awen" loading="lazy" width="320" height="320">
+          </div>
+          <p class="portrait-bio">
+            Saya Awen, seorang praktisi IT yang bekerja di lingkungan industri manufaktur di Kendari, Indonesia. Fokus harian saya mencakup pemeliharaan perangkat, troubleshooting jaringan, serta memastikan kelancaran operasional teknologi perusahaan. Sebelumnya saya berpengalaman sebagai <strong>Laravel Programmer</strong> di CV Techno's Studio (2023–2025).
+          </p>
+        </div>
 
-  <!-- ============================================================
-     LAYANAN UTAMA (TWO DISCIPLINES)
-     ============================================================ -->
-  <section class="section-editorial" id="services" aria-labelledby="services-title">
-    <div class="section-header reveal">
-      <div>
-        <span class="section-subtitle">Cakupan Keahlian</span>
-        <h2 class="section-title" id="services-title">Layanan Utama</h2>
-      </div>
-      <span class="editorial-label">Engineering &amp; Support</span>
-    </div>
-
-    <div class="disciplines-grid">
-      <article class="discipline-card reveal">
-        <div>
-          <span class="discipline-tag">Bidang 01</span>
-          <h3 class="discipline-title">Web Development</h3>
-          <p class="discipline-desc">
+        <!-- Kolom 2: Web Development (mirrors 2K .cell-3) -->
+        <article class="discipline-col reveal">
+          <span class="discipline-col__tag">Bidang 01</span>
+          <h3 class="discipline-col__title">Web Development</h3>
+          <p class="discipline-col__desc">
             Membangun website bisnis, landing page, aplikasi web interaktif, dan dashboard administrasi menggunakan PHP, Laravel, MySQL, dan teknologi modern.
           </p>
-        </div>
-        <ul class="discipline-list">
-          <li>PHP / Laravel</li>
-          <li>Database MySQL</li>
-          <li>JavaScript / HTML / CSS</li>
-          <li>Git &amp; Deployment</li>
-          <li>Landing Page Responsif</li>
-          <li>Dashboard Admin</li>
-        </ul>
-      </article>
+          <ul class="skill-list">
+            <li>PHP / Laravel</li>
+            <li>Database MySQL</li>
+            <li>JavaScript / HTML / CSS</li>
+            <li>Git &amp; Deployment</li>
+            <li>Landing Page Responsif</li>
+            <li>Dashboard Admin</li>
+          </ul>
+        </article>
 
-      <article class="discipline-card reveal">
-        <div>
-          <span class="discipline-tag">Bidang 02</span>
-          <h3 class="discipline-title">IT Support &amp; Operasional</h3>
-          <p class="discipline-desc">
+        <!-- Kolom 3: IT Support (mirrors 2K .cell-4) -->
+        <article class="discipline-col reveal">
+          <span class="discipline-col__tag">Bidang 02</span>
+          <h3 class="discipline-col__title">IT Support &amp; Operasional</h3>
+          <p class="discipline-col__desc">
             Mengatasi masalah perangkat keras (PC), printer, jaringan lokal (LAN), berbagi file (SMB), dan thin client (NComputing) agar aktivitas kantor tetap lancar.
           </p>
-        </div>
-        <ul class="discipline-list">
-          <li>Troubleshooting PC</li>
-          <li>Windows Server / SMB</li>
-          <li>Thin Client NComputing</li>
-          <li>Jaringan &amp; LAN Support</li>
-          <li>Printer &amp; Spooler</li>
-          <li>Dukungan Teknis IT</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============================================================
-     PROYEK WEBSITE & KASUS IT SUPPORT (WORK)
-     ============================================================ -->
-  <section class="section-editorial" id="work" aria-labelledby="work-title">
-    <div class="section-header reveal">
-      <div>
-        <span class="section-subtitle">Portofolio &amp; Kasus Nyata</span>
-        <h2 class="section-title" id="work-title">Proyek &amp; Studi Kasus</h2>
-      </div>
-      <span class="editorial-label">Karya Terkurasi</span>
-    </div>
-
-    <div class="projects-stack">
-      
-      <!-- Proyek 1: AwenVault -->
-      <article class="project-row reveal">
-        <div class="project-image-wrap">
-          <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/awenvault.PNG" alt="AwenVault Preview" loading="lazy" width="800" height="450">
-        </div>
-        <div class="project-info">
-          <span class="project-num">01 / REPOSITORY</span>
-          <h3 class="project-title">AwenVault — Personal Archive &amp; Repository</h3>
-          <p class="project-desc">
-            Repositori pengetahuan personal berbasis web dengan integrasi Supabase dan cloud storage untuk mengelola catatan, bookmark, serta arsip media.
-          </p>
-          <ul class="project-tags">
-            <li>HTML/CSS</li><li>JavaScript</li><li>Supabase</li><li>Cloudflare</li>
+          <ul class="skill-list">
+            <li>Troubleshooting PC</li>
+            <li>Windows Server / SMB</li>
+            <li>Thin Client NComputing</li>
+            <li>Jaringan &amp; LAN Support</li>
+            <li>Printer &amp; Spooler</li>
+            <li>Dukungan Teknis IT</li>
           </ul>
-          <div>
-            <a class="btn-editorial btn-editorial--outline" href="https://awenvault.surge.sh" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Proyek 2: Lambu -->
-      <article class="project-row reveal">
-        <div class="project-image-wrap">
-          <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/lambu.PNG" alt="Lambu Application Preview" loading="lazy" width="800" height="450">
-        </div>
-        <div class="project-info">
-          <span class="project-num">02 / FULLSTACK</span>
-          <h3 class="project-title">Lambu Fullstack Application</h3>
-          <p class="project-desc">
-            Aplikasi web fullstack modern dengan backend Laravel dan frontend Next.js, dirancang untuk performa tinggi dan skalabilitas sistem.
-          </p>
-          <ul class="project-tags">
-            <li>Laravel</li><li>Next.js</li><li>TypeScript</li><li>TailwindCSS</li>
-          </ul>
-          <div>
-            <a class="btn-editorial btn-editorial--outline" href="https://github.com/awen-dml/lambu-frontend" target="_blank" rel="noopener">Lihat Repositori ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Proyek 3: RuangUsaha -->
-      <article class="project-row reveal">
-        <div class="project-image-wrap">
-          <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/ruangusaha.PNG" alt="Ruang Usaha Preview" loading="lazy" width="800" height="450">
-        </div>
-        <div class="project-info">
-          <span class="project-num">03 / COMMERCE</span>
-          <h3 class="project-title">Ruang Usaha Landing Page</h3>
-          <p class="project-desc">
-            Landing page responsif dan optimal untuk promosi bisnis serta layanan komersial dengan desain antarmuka yang bersih dan cepat.
-          </p>
-          <ul class="project-tags">
-            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive</li>
-          </ul>
-          <div>
-            <a class="btn-editorial btn-editorial--outline" href="https://ruangusaha.online" target="_blank" rel="noopener">Kunjungi Website ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Proyek 4: Portfolio -->
-      <article class="project-row reveal">
-        <div class="project-image-wrap">
-          <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/rahmatportfo.PNG" alt="Portfolio Preview" loading="lazy" width="800" height="450">
-        </div>
-        <div class="project-info">
-          <span class="project-num">04 / PERSONAL</span>
-          <h3 class="project-title">Developer Portfolio</h3>
-          <p class="project-desc">
-            Website portofolio pribadi yang menampilkan pengalaman, keahlian, dan proyek-proyek yang telah dikerjakan.
-          </p>
-          <ul class="project-tags">
-            <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
-          </ul>
-          <div>
-            <a class="btn-editorial btn-editorial--outline" href="https://rahmathidayatdev.netlify.app/" target="_blank" rel="noopener">Kunjungi Portofolio ↗</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- IT Support Case Studies -->
-    <div style="margin-top: 140px;">
-      <div class="section-header reveal">
-        <div>
-          <span class="section-subtitle">Studi Kasus Lapangan</span>
-          <h3 class="section-title">Kasus IT Support</h3>
-        </div>
-        <span class="editorial-label">Anonim &amp; Profesional</span>
-      </div>
-
-      <div class="case-studies-grid">
-        <article class="case-card reveal">
-          <span class="case-category">Windows Server / SMB</span>
-          <h4 class="case-title">Troubleshooting File Sharing</h4>
-          <p class="case-desc">Menyelidiki masalah batas koneksi pada Windows file server dan menganalisis sesi SMB untuk memulihkan akses pengguna.</p>
-        </article>
-
-        <article class="case-card reveal">
-          <span class="case-category">Thin Client / LAN</span>
-          <h4 class="case-title">NComputing L300 Troubleshooting</h4>
-          <p class="case-desc">Mengatasi layar hitam (black screen) dan putusnya sesi pada thin client serta memulihkan koneksi stabil ke server.</p>
-        </article>
-
-        <article class="case-card reveal">
-          <span class="case-category">Hardware / Spooler</span>
-          <h4 class="case-title">Printer Troubleshooting</h4>
-          <p class="case-desc">Memperbaiki masalah printer jaringan bersama: antrean cetak macet, ketidakcocokan driver, dan layanan spooler.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-     PENGALAMAN & TIMELINE (EXPERIENCE)
-     ============================================================ -->
-  <section class="section-editorial" id="experience" aria-labelledby="experience-title">
-    <div class="section-header reveal">
-      <div>
-        <span class="section-subtitle">Jejak Profesional</span>
-        <h2 class="section-title" id="experience-title">Pengalaman Kerja</h2>
-      </div>
-      <span class="editorial-label">Rekam Jejak</span>
-    </div>
-
-    <div class="timeline-editorial">
-      <div class="timeline-item reveal">
-        <span class="timeline-period">April 2026 — Sekarang</span>
-        <h3 class="timeline-role">IT Staff</h3>
-        <p class="timeline-company">PT Cipta Agung Manis</p>
-        <p class="timeline-desc">
-          Mengelola operasional IT harian di lingkungan manufaktur industri. Bertanggung jawab atas pemeliharaan PC, perangkat printer, stabilitas jaringan, diagnostik perangkat keras, serta penyelesaian kendala teknis karyawan.
-        </p>
+       PROYEK & STUDI KASUS (mirrors 2K .section-2 / .quick-stack-2 / .quick-stack-3)
+       ============================================================ -->
+  <section class="projects-section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-heading-row reveal">
+        <h2 class="section-heading" id="work-title">Proyek &amp; Studi Kasus</h2>
+        <span class="section-kicker">Karya Terkurasi</span>
       </div>
 
-      <div class="timeline-item reveal">
-        <span class="timeline-period">Agustus 2023 — Agustus 2025</span>
-        <h3 class="timeline-role">Laravel Programmer</h3>
-        <p class="timeline-company">CV Techno's Studio</p>
-        <p class="timeline-desc">
-          Mengembangkan aplikasi web menggunakan PHP dan Laravel. Membuat landing page, panel administrasi, melakukan deployment cloud, mengelola Git, serta berkolaborasi dengan tim pengembang.
-        </p>
+      <div class="showcase-list">
+        <!-- Proyek 1: AwenVault -->
+        <article class="showcase-row reveal">
+          <a class="showcase-media" href="https://awenvault.surge.sh" target="_blank" rel="noopener" aria-label="Buka AwenVault">
+            <img src="assets/img/awenvault.PNG" alt="AwenVault Preview" loading="lazy" width="800" height="500">
+          </a>
+          <div class="showcase-body">
+            <span class="showcase-meta">01 / Repository</span>
+            <h3 class="showcase-title">
+              <a href="https://awenvault.surge.sh" target="_blank" rel="noopener">AwenVault</a>
+            </h3>
+            <p class="showcase-desc">
+              Repositori pengetahuan personal berbasis web dengan integrasi Supabase dan cloud storage untuk mengelola catatan, bookmark, serta arsip media.
+            </p>
+            <p class="showcase-stack">HTML/CSS, JavaScript, Supabase, Cloudflare</p>
+            <div class="showcase-action">
+              <a class="btn-link" href="https://awenvault.surge.sh" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 2: Lambu -->
+        <article class="showcase-row showcase-row--reverse reveal">
+          <a class="showcase-media" href="https://github.com/awen-dml/lambu-frontend" target="_blank" rel="noopener" aria-label="Lihat repositori Lambu">
+            <img src="assets/img/lambu.PNG" alt="Lambu Application Preview" loading="lazy" width="800" height="500">
+          </a>
+          <div class="showcase-body">
+            <span class="showcase-meta">02 / Fullstack</span>
+            <h3 class="showcase-title">
+              <a href="https://github.com/awen-dml/lambu-frontend" target="_blank" rel="noopener">Lambu Fullstack Application</a>
+            </h3>
+            <p class="showcase-desc">
+              Aplikasi web fullstack modern dengan backend Laravel dan frontend Next.js, dirancang untuk performa tinggi dan skalabilitas sistem.
+            </p>
+            <p class="showcase-stack">Laravel, Next.js, TypeScript, TailwindCSS</p>
+            <div class="showcase-action">
+              <a class="btn-link" href="https://github.com/awen-dml/lambu-frontend" target="_blank" rel="noopener">Lihat Repositori ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 3: RuangUsaha -->
+        <article class="showcase-row reveal">
+          <a class="showcase-media" href="https://ruangusaha.online" target="_blank" rel="noopener" aria-label="Kunjungi Ruang Usaha">
+            <img src="assets/img/ruangusaha.PNG" alt="Ruang Usaha Preview" loading="lazy" width="800" height="500">
+          </a>
+          <div class="showcase-body">
+            <span class="showcase-meta">03 / Commerce</span>
+            <h3 class="showcase-title">
+              <a href="https://ruangusaha.online" target="_blank" rel="noopener">Ruang Usaha</a>
+            </h3>
+            <p class="showcase-desc">
+              Landing page responsif dan optimal untuk promosi bisnis serta layanan komersial dengan desain antarmuka yang bersih dan cepat.
+            </p>
+            <p class="showcase-stack">HTML5, CSS3, JavaScript, Responsive</p>
+            <div class="showcase-action">
+              <a class="btn-link" href="https://ruangusaha.online" target="_blank" rel="noopener">Kunjungi Website ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 4: Developer Portfolio -->
+        <article class="showcase-row showcase-row--reverse reveal">
+          <a class="showcase-media" href="https://rahmathidayatdev.netlify.app/" target="_blank" rel="noopener" aria-label="Kunjungi Developer Portfolio">
+            <img src="assets/img/rahmatportfo.PNG" alt="Portfolio Preview" loading="lazy" width="800" height="500">
+          </a>
+          <div class="showcase-body">
+            <span class="showcase-meta">04 / Personal</span>
+            <h3 class="showcase-title">
+              <a href="https://rahmathidayatdev.netlify.app/" target="_blank" rel="noopener">Developer Portfolio</a>
+            </h3>
+            <p class="showcase-desc">
+              Website portofolio pribadi yang menampilkan pengalaman, keahlian, dan proyek-proyek yang telah dikerjakan.
+            </p>
+            <p class="showcase-stack">HTML5, CSS3, JavaScript</p>
+            <div class="showcase-action">
+              <a class="btn-link" href="https://rahmathidayatdev.netlify.app/" target="_blank" rel="noopener">Kunjungi Portofolio ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Kasus IT Support -->
+      <div class="cases-block">
+        <div class="section-heading-row reveal">
+          <h3 class="section-heading">Kasus IT Support</h3>
+          <span class="section-kicker">Anonim &amp; Profesional</span>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-item reveal">
+            <span class="case-item__cat">Windows Server / SMB</span>
+            <h4 class="case-item__title">Troubleshooting File Sharing</h4>
+            <p class="case-item__desc">
+              Menyelidiki masalah batas koneksi pada Windows file server dan menganalisis sesi SMB untuk memulihkan akses pengguna.
+            </p>
+            <a class="case-item__link" href="blog/windows-file-server-smb.html">Baca catatan →</a>
+          </article>
+
+          <article class="case-item reveal">
+            <span class="case-item__cat">Thin Client / LAN</span>
+            <h4 class="case-item__title">NComputing L300 Troubleshooting</h4>
+            <p class="case-item__desc">
+              Mengatasi layar hitam (black screen) dan putusnya sesi pada thin client serta memulihkan koneksi stabil ke server.
+            </p>
+            <a class="case-item__link" href="blog/ncomputing-l300-troubleshooting.html">Baca catatan →</a>
+          </article>
+
+          <article class="case-item reveal">
+            <span class="case-item__cat">Hardware / Spooler</span>
+            <h4 class="case-item__title">Printer Troubleshooting</h4>
+            <p class="case-item__desc">
+              Memperbaiki masalah printer jaringan bersama: antrean cetak macet, ketidakcocokan driver, dan layanan spooler.
+            </p>
+            <a class="case-item__link" href="blog/printer-troubleshooting.html">Baca catatan →</a>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-     KONTAK (CONTACT FINALE)
-     ============================================================ -->
-  <section class="section-editorial section-editorial--dark" id="contact" aria-labelledby="contact-title">
-    <div class="contact-finale">
-      <div class="reveal">
-        <span class="section-subtitle" style="color: var(--color-sage);">Mari Terhubung</span>
-        <h2 class="contact-headline" id="contact-title">MARI KITA<br>BANGUN SESUATU<br>YANG BERMANFAAT.</h2>
-        <p class="contact-lead">
-          Punya kendala IT, butuh dukungan teknis, atau berencana membuat aplikasi web? Mari diskusikan kebutuhan Anda.
-        </p>
-        <a class="btn-editorial" href="https://wa.me/6282293896513" target="_blank" rel="noopener">Hubungi via WhatsApp ↗</a>
+       PENGALAMAN KERJA (Experience)
+       ============================================================ -->
+  <section class="experience-section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-heading-row reveal">
+        <h2 class="section-heading" id="experience-title">Pengalaman Kerja</h2>
+        <span class="section-kicker">Rekam Jejak</span>
       </div>
 
-      <div class="reveal">
-        <ul class="contact-links-list">
-          <li>
-            <span style="color: var(--color-muted);">WhatsApp</span>
-            <a href="https://wa.me/6282293896513" target="_blank" rel="noopener">+62 822-9389-6513</a>
-          </li>
-          <li>
-            <span style="color: var(--color-muted);">Email Langsung</span>
-            <a href="mailto:awendml@gmail.com">awendml@gmail.com</a>
-          </li>
-          <li>
-            <span style="color: var(--color-muted);">Repositori GitHub</span>
-            <a href="https://github.com/awen-dml" target="_blank" rel="noopener">github.com/awen-dml</a>
-          </li>
-          <li>
-            <span style="color: var(--color-muted);">Lokasi</span>
-            <span>Kendari, Sulawesi Tenggara, ID</span>
-          </li>
-        </ul>
+      <div class="exp-list">
+        <article class="exp-row reveal">
+          <div class="exp-period">April 2026 — Sekarang</div>
+          <div>
+            <h3 class="exp-role">IT Staff</h3>
+            <p class="exp-company">PT Cipta Agung Manis</p>
+            <p class="exp-desc">
+              Mengelola operasional IT harian di lingkungan manufaktur industri. Bertanggung jawab atas pemeliharaan PC, perangkat printer, stabilitas jaringan, diagnostik perangkat keras, serta penyelesaian kendala teknis karyawan.
+            </p>
+          </div>
+        </article>
+
+        <article class="exp-row reveal">
+          <div class="exp-period">Agustus 2023 — Agustus 2025</div>
+          <div>
+            <h3 class="exp-role">Laravel Programmer</h3>
+            <p class="exp-company">CV Techno's Studio</p>
+            <p class="exp-desc">
+              Mengembangkan aplikasi web menggunakan PHP dan Laravel. Membuat landing page, panel administrasi, melakukan deployment cloud, mengelola Git, serta berkolaborasi dengan tim pengembang.
+            </p>
+          </div>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       KINETIC CTA BAND (mirrors 2K .section-4)
+       ============================================================ -->
+  <section class="cta-band" aria-label="Ajakan kolaborasi">
+    <div class="cta-band__bg" aria-hidden="true">
+      <span class="cta-band__line" data-shift="-1">Web Developer &amp; IT Support</span>
+      <span class="cta-band__line" data-shift="1">Kendari — Indonesia</span>
+      <span class="cta-band__line" data-shift="-1">Laravel · LAN · Operational</span>
+    </div>
+    <div class="cta-band__action">
+      <a class="btn-pill btn-pill--white" href="https://wa.me/6282293896513" target="_blank" rel="noopener">
+        Diskusi via WhatsApp ↗
+      </a>
     </div>
   </section>
 
 </main>
 
 <!-- ============================================================
-     FOOTER
+     KONTAK & FOOTER (mirrors 2K .section-5 / .flex-block-5 / .flex-block-7)
      ============================================================ -->
-<footer class="site-footer">
-  <div>© 2026 AwenDEV. Hak cipta dilindungi.</div>
-  <div>Web Development &amp; IT Support — Kendari, ID</div>
+<footer class="contact-footer" id="contact" aria-labelledby="contact-title">
+  <div class="contact-footer__center reveal">
+    <span class="contact-footer__kicker">Mari Terhubung</span>
+    <h2 class="contact-footer__title" id="contact-title">
+      Mari Kita Bangun Sesuatu<br>yang Bermanfaat.
+    </h2>
+    <p class="contact-footer__lead">
+      Punya kendala IT, butuh dukungan teknis, atau berencana membuat aplikasi web? Mari diskusikan kebutuhan Anda.
+    </p>
+    <div class="contact-footer__buttons">
+      <a class="btn-pill btn-pill--glass" href="mailto:awendml@gmail.com">Email Langsung</a>
+      <a class="btn-pill btn-pill--glass" href="https://wa.me/6282293896513" target="_blank" rel="noopener">+62 822-9389-6513</a>
+    </div>
+    <p class="contact-footer__meta">Kendari, Sulawesi Tenggara, ID</p>
+  </div>
+
+  <div class="footer-bar">
+    <p class="footer-bar__copy">© 2026 AwenDEV. Hak cipta dilindungi.</p>
+    <nav class="footer-bar__links" aria-label="Tautan footer">
+      <a href="https://github.com/awen-dml" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:awendml@gmail.com">Email</a>
+      <a href="https://wa.me/6282293896513" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="blog/index.html">Blog</a>
+    </nav>
+  </div>
 </footer>
 
-<script src="assets/js/script.js"></script>
+<script src="assets/js/script.js" defer></script>
 </body>
 </html>

@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>NComputing L300 Black Screen lalu Kembali ke Server List — Awen</title>
 <meta name="description" content="Catatan troubleshooting thin client NComputing L300: layar hitam, sesi drop, dan kembali ke server list. Langkah diagnosis dan solusi praktis.">
-<link rel="canonical" href="https://YOUR_DOMAIN/blog/ncomputing-l300-troubleshooting.html">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://awendev.online/blog/ncomputing-l300-troubleshooting.html">
+<link rel="icon" href="../assets/img/awen.ico" type="image/x-icon">
 
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="AwenDEV">
 <meta property="og:title" content="NComputing L300 Black Screen lalu Kembali ke Server List: Troubleshooting">
 <meta property="og:description" content="Langkah-langkah melacak penyebab thin client NComputing L300 kehilangan sesi dan kembali ke daftar server.">
-<meta property="og:url" content="https://YOUR_DOMAIN/blog/ncomputing-l300-troubleshooting.html">
-<meta property="og:image" content="https://YOUR_DOMAIN/assets/img/og-cover.jpg">
+<meta property="og:url" content="https://awendev.online/blog/ncomputing-l300-troubleshooting.html">
+<meta property="og:image" content="https://awendev.online/assets/img/og-cover.jpg">
 
-<meta name="theme-color" content="#111316">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23e39a4d' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
 <script>
   (function () {
@@ -23,7 +27,11 @@
     d.classList.add('js');
     try {
       var t = localStorage.getItem('awen-theme');
-      if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+      if (t === 'light' || t === 'dark') {
+        d.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#000000');
+      }
     } catch (e) {}
   })();
 </script>
@@ -35,144 +43,118 @@
 
 <a class="skip-link" href="#main">Lompat ke konten utama</a>
 
-<header class="site-header">
-  <div class="container header__inner">
-    <a class="brand" href="../index.html" aria-label="Awen — kembali ke beranda">
-      <span class="brand__mark" aria-hidden="true">A</span>
-      <span class="brand__text">AWEN</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-    </button>
-    <nav class="nav nav--primary" id="primary-nav" aria-label="Navigasi utama">
+<header class="navbar">
+  <div class="navbar__inner">
+    <a class="brand" href="../index.html" aria-label="Awen — kembali ke beranda">AWENDEV</a>
+    <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
       <ul class="nav__list">
-        <li><a class="nav__link" href="../index.html#home">Home</a></li>
-        <li><a class="nav__link" href="../index.html#about">About</a></li>
-        <li><a class="nav__link" href="../index.html#services">Services</a></li>
-        <li><a class="nav__link" href="../index.html#portfolio">Portfolio</a></li>
-        <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#about">Tentang</a></li>
+        <li><a class="nav__link" href="../index.html#services">Layanan</a></li>
+        <li><a class="nav__link" href="../index.html#work">Proyek</a></li>
+        <li><a class="nav__link" href="../index.html#experience">Pengalaman</a></li>
         <li><a class="nav__link is-active" href="index.html" aria-current="page">Blog</a></li>
-        <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan tema gelap">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-        <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
-      </svg>
-    </button>
+    <div class="navbar__right">
+      <span class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Siap untuk Kerja</span>
+      </span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Aktifkan mode terang">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a class="btn-pill navbar__cta" href="../index.html#contact">Hubungi Saya</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
-  <article class="section" style="padding:64px 0 48px;">
-    <div class="container" style="max-width:760px;">
+  <article class="article-wrap">
+    <p class="blog-card__cat">IT Support</p>
+    <h1 class="article-title">
+      NComputing L300 Black Screen lalu Kembali ke Server List: Troubleshooting
+    </h1>
+    <p class="blog-card__meta">
+      <time datetime="2026-02-12">12 Februari 2026</time>
+      <span aria-hidden="true">·</span><span>6 menit baca</span>
+    </p>
 
-      <p class="blog-card__cat" style="margin-bottom:10px;">IT Support</p>
-
-      <h1 class="section__title" style="margin-bottom:14px;">
-        NComputing L300 Black Screen lalu Kembali ke Server List: Troubleshooting
-      </h1>
-
-      <p class="blog-card__meta" style="margin-bottom:32px;">
-        <time datetime="2026-02-12">12 Februari 2026</time>
-        <span aria-hidden="true">·</span><span>6 menit baca</span>
+    <div class="article-body">
+      <p>
+        Beberapa thin client NComputing L300 di area kerja tiba-tiba menampilkan layar hitam saat user sedang bekerja, lalu beberapa detik kemudian kembali ke daftar server. Setelah user memilih server lagi, kadang bisa masuk, kadang gagal dan mengulang dari awal.
       </p>
 
-      <div class="about__text">
-        <p>
-          Beberapa thin client NComputing L300 di area kerja tiba-tiba menampilkan
-          layar hitam saat user sedang bekerja, lalu beberapa detik kemudian
-          kembali ke daftar server. Setelah user memilih server lagi, kadang bisa
-          masuk, kadang gagal dan mengulang dari awal.
-        </p>
+      <h2>Gejala yang muncul</h2>
+      <ul class="article-list">
+        <li>Layar hitam di tengah sesi, tanpa pesan error</li>
+        <li>Kembali ke server list NComputing</li>
+        <li>Kadang berhasil reconnect, kadang gagal berulang</li>
+        <li>Terjadi pada beberapa device sekaligus, bukan satu device saja</li>
+      </ul>
 
-        <h2 style="margin-top:36px;">Gejala yang muncul</h2>
-        <ul class="list-check" style="grid-template-columns:1fr;margin:14px 0 20px;">
-          <li>Layar hitam di tengah sesi, tanpa pesan error</li>
-          <li>Kembali ke server list NComputing</li>
-          <li>Kadang berhasil reconnect, kadang gagal berulang</li>
-          <li>Terjadi pada beberapa device sekaligus, bukan satu device saja</li>
-        </ul>
+      <h2>Urutan pemeriksaan</h2>
 
-        <h2 style="margin-top:36px;">Urutan pemeriksaan</h2>
+      <h3>1. Cek koneksi jaringan device</h3>
+      <p>
+        Langkah pertama adalah memastikan koneksi LAN di sisi thin client. Saya cek status link di switch, kualitas kabel, dan apakah ada flapping (link up/down). Jaringan yang putus-nyambung adalah penyebab paling umum sesi terputus.
+      </p>
 
-        <h3 style="margin-top:20px;">1. Cek koneksi jaringan device</h3>
-        <p>
-          Langkah pertama adalah memastikan koneksi LAN di sisi thin client.
-          Saya cek status link di switch, kualitas kabel, dan apakah ada flapping
-          (link up/down). Jaringan yang putus-nyambung adalah penyebab paling
-          umum sesi terputus.
-        </p>
+      <h3>2. Cek beban dan jumlah sesi di server</h3>
+      <p>
+        NComputing L300 bergantung pada server vSpace. Saya periksa apakah jumlah sesi aktif sudah mendekati batas lisensi, dan apakah CPU/RAM server sedang tinggi. Ketika server kelebihan beban, sesi baru bisa ditolak dan klien kembali ke daftar server.
+      </p>
 
-        <h3 style="margin-top:20px;">2. Cek beban dan jumlah sesi di server</h3>
-        <p>
-          NComputing L300 bergantung pada server vSpace. Saya periksa apakah
-          jumlah sesi aktif sudah mendekati batas lisensi, dan apakah CPU/RAM
-          server sedang tinggi. Ketika server kelebihan beban, sesi baru bisa
-          ditolak dan klien kembali ke daftar server.
-        </p>
+      <h3>3. Cek konsistensi konfigurasi server</h3>
+      <p>
+        Saya pastikan IP server yang terdaftar di device masih benar dan tidak berubah karena DHCP. Untuk lingkungan produksi, sebaiknya IP server dan device dikonfigurasi statis atau di-reservasi di DHCP.
+      </p>
 
-        <h3 style="margin-top:20px;">3. Cek konsistensi konfigurasi server</h3>
-        <p>
-          Saya pastikan IP server yang terdaftar di device masih benar dan
-          tidak berubah karena DHCP. Untuk lingkungan produksi, sebaiknya IP
-          server dan device dikonfigurasi statis atau di-reservasi di DHCP.
-        </p>
+      <h3>4. Cek suhu dan daya device</h3>
+      <p>
+        L300 yang kepanasan atau adaptor dayanya mulai lemah bisa reboot sendiri. Saya cek apakah device hangat berlebih, dan apakah adaptor masih mengeluarkan tegangan stabil.
+      </p>
 
-        <h3 style="margin-top:20px;">4. Cek suhu dan daya device</h3>
-        <p>
-          L300 yang kepanasan atau adaptor dayanya mulai lemah bisa reboot
-          sendiri. Saya cek apakah device hangat berlebih, dan apakah adaptor
-          masih mengeluarkan tegangan stabil.
-        </p>
+      <h2>Solusi yang diterapkan</h2>
+      <ul class="article-list">
+        <li>Perbaikan kabel dan port switch yang flapping</li>
+        <li>Rebalance sesi di server agar tidak overload</li>
+        <li>Penetapan IP statis/reservasi DHCP untuk server &amp; device</li>
+        <li>Pembersihan dan pengecekan adaptor pada device yang panas</li>
+      </ul>
 
-        <h2 style="margin-top:36px;">Solusi yang diterapkan</h2>
-        <ul class="list-check" style="grid-template-columns:1fr;margin:14px 0 20px;">
-          <li>Perbaikan kabel dan port switch yang flapping</li>
-          <li>Rebalance sesi di server agar tidak overload</li>
-          <li>Penetapan IP statis/reservasi DHCP untuk server &amp; device</li>
-          <li>Pembersihan dan pengecekan adaptor pada device yang panas</li>
-        </ul>
+      <h2>Pelajaran yang saya ambil</h2>
+      <p>
+        Masalah thin client hampir selalu bisa ditelusuri dari tiga hal: jaringan, beban server, dan daya device. Kalau gejala terjadi serentak di banyak device, arahkan curiga ke server atau jaringan dulu — bukan ke device satu per satu.
+      </p>
 
-        <h2 style="margin-top:36px;">Pelajaran yang saya ambil</h2>
-        <p>
-          Masalah thin client hampir selalu bisa ditelusuri dari tiga hal:
-          jaringan, beban server, dan daya device. Kalau gejala terjadi
-          serentak di banyak device, arahkan curiga ke server atau jaringan
-          dulu — bukan ke device satu per satu.
-        </p>
+      <p class="article-note">
+        Catatan ini ditulis secara anonim dan tidak memuat konfigurasi internal maupun data perusahaan.
+      </p>
 
-        <p style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);color:var(--text-faint);font-size:.9rem;">
-          Catatan ini ditulis secara anonim dan tidak memuat konfigurasi
-          internal maupun data perusahaan.
-        </p>
-
-        <p style="margin-top:28px;">
-          <a class="btn btn--ghost" href="index.html">← Semua catatan</a>
-        </p>
-      </div>
-
+      <p style="margin-top:32px;">
+        <a class="btn-link" href="index.html">← Semua catatan</a>
+      </p>
     </div>
   </article>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer__inner">
-    <div class="footer__brand-block">
-      <p class="footer__brand">AWEN</p>
-      <p class="footer__tagline">IT Support &amp; Web Developer — Kendari, Indonesia</p>
-    </div>
-    <nav class="footer__nav" aria-label="Navigasi footer">
-      <ul>
-        <li><a href="../index.html#services">IT Support</a></li>
-        <li><a href="../index.html#services">Web Development</a></li>
-        <li><a href="index.html">Technical Notes</a></li>
-      </ul>
+<footer class="contact-footer" style="min-height:auto;padding-top:48px;">
+  <div class="footer-bar" style="margin-top:0;border-top:0;padding-top:0;">
+    <p class="footer-bar__copy">© 2026 AwenDEV. Hak cipta dilindungi.</p>
+    <nav class="footer-bar__links" aria-label="Tautan footer">
+      <a href="../index.html#services">IT Support</a>
+      <a href="../index.html#services">Web Development</a>
+      <a href="https://github.com/awen-dml" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html">Blog</a>
     </nav>
-    <p class="footer__copy">© 2026 Awen. IT Support &amp; Web Developer.</p>
   </div>
 </footer>
 
