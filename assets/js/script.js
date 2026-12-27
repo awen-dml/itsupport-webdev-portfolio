@@ -1,9 +1,9 @@
 /* ============================================================
    AWENDEV.ONLINE — SCROLL STORY & PRELOADER (v2 — Optimized)
    ============================================================
-   Perubahan utama dari v1:
-   - Semua 40 frame di-preload SEKALI di awal, progress bar terhubung nyata
-   - Tinting frame dilakukan saat preload (bukan saat scroll) → animasi instan
+   Perubahan utama:
+   - Frame WebP dimuat bertahap dengan batas koneksi, bukan sekaligus
+   - Frame langsung diproses setelah dimuat; halaman tampil tanpa menunggu semua frame
    - Cache warna theme (getComputedStyle dipanggil 1x, bukan tiap draw)
    - Cache semua frame, tidak evict agresif
    - Ganti tema: reprocess chunked, tidak freeze
@@ -19,10 +19,11 @@
      KONFIGURASI — ubah di sini jika perlu
      ---------------------------------------------------------- */
   var FRAME_COUNT = 40;
-  var FRAME_EXT   = 'png';           // 'webp' (disarankan) atau 'png'
-  var FRAME_PATH  = 'assets/frames/'; // trailing slash wajib
-  var FRAME_SIZE  = 768;              // ukuran internal canvas processing (px)
-  var LOADER_SAFETY_TIMEOUT = 15000;  // ms — paksa dismiss jika stuck
+  var FRAME_EXT   = 'webp';
+  var FRAME_PATH  = 'assets/frames/';
+  var FRAME_SIZE  = 768;
+  var FRAME_LOAD_CONCURRENCY = 4;
+  var LOADER_SAFETY_TIMEOUT = 5000;
 
   /* ----------------------------------------------------------
      Theme color cache — dipanggil 1x saat init & saat ganti tema
@@ -182,7 +183,6 @@
   var canvasLogicalHeight = 0;
   var scrollQueued = false;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var preloadDone = false;
 
   var initialRect = visualLayer.getBoundingClientRect();
   var originalRect = {
@@ -272,62 +272,72 @@
   }
 
   /* ----------------------------------------------------------
-     Preload semua frame (Image object)
+     Muat dan proses frame bertahap agar tidak membanjiri koneksi
      ---------------------------------------------------------- */
   function preloadAllFrames() {
     return new Promise(function (resolve) {
-      var images = new Array(FRAME_COUNT);
+      var nextIndex = 0;
+      var active = 0;
       var settled = 0;
+      var loaded = 0;
+      var processed = 0;
 
-      function onSettled() {
+      function updateProgress() {
+        setLoaderProgress((loaded / FRAME_COUNT) * 0.7 + (processed / FRAME_COUNT) * 0.3);
+      }
+
+      function finishFrame() {
+        active--;
         settled++;
-        setLoaderProgress((settled / FRAME_COUNT) * 0.7); // 0–70%
-        if (settled >= FRAME_COUNT) resolve(images);
-      }
-
-      for (var i = 0; i < FRAME_COUNT; i++) {
-        (function (index) {
-          var img = new Image();
-          img.decoding = 'async';
-          img.onload  = function () {
-            images[index] = img;
-            onSettled();
-          };
-          img.onerror = function () {
-            console.warn('Frame failed to load:', getFrameUrl(index + 1));
-            onSettled();
-          };
-          img.src = getFrameUrl(index + 1);
-        })(i);
-      }
-    });
-  }
-
-  /* ----------------------------------------------------------
-     Proses semua frame secara chunked (tidak freeze UI)
-     ---------------------------------------------------------- */
-  function processAllFrames(images) {
-    return new Promise(function (resolve) {
-      var i = 0;
-      var chunk = 4; // proses 4 frame per tick
-
-      function step() {
-        var end = Math.min(i + chunk, FRAME_COUNT);
-        for (; i < end; i++) {
-          if (!images[i]) continue;
-          var canvas = processFrame(images[i]);
-          if (canvas) {
-            frameCache[i + 1] = { canvas: canvas, source: images[i] };
-          }
-        }
-        setLoaderProgress(0.7 + (i / FRAME_COUNT) * 0.3); // 70–100%
-        if (i < FRAME_COUNT) {
-          setTimeout(step, 0);
-        } else {
+        if (settled >= FRAME_COUNT) {
           resolve();
+          return;
+        }
+        loadNextFrames();
+      }
+
+      function processLoadedFrame(index, img) {
+        loaded++;
+        updateProgress();
+        setTimeout(function () {
+          try {
+            var canvas = processFrame(img);
+            if (canvas) {
+              frameCache[index + 1] = { canvas: canvas, source: img };
+              if (currentFrame === index + 1) drawFrame(currentFrame);
+            }
+          } catch (err) {
+            console.warn('Frame processing failed:', getFrameUrl(index + 1), err);
+          }
+          processed++;
+          updateProgress();
+          if (index === 0) dismissLoader();
+          finishFrame();
+        }, 0);
+      }
+
+      function loadNextFrames() {
+        while (active < FRAME_LOAD_CONCURRENCY && nextIndex < FRAME_COUNT) {
+          (function (index) {
+            active++;
+            var img = new Image();
+            img.decoding = 'async';
+            if ('fetchPriority' in img) img.fetchPriority = index === 0 ? 'high' : 'low';
+            img.onload = function () { processLoadedFrame(index, img); };
+            img.onerror = function () {
+              console.warn('Frame failed to load:', getFrameUrl(index + 1));
+              loaded++;
+              processed++;
+              updateProgress();
+              if (index === 0) dismissLoader();
+              finishFrame();
+            };
+            img.src = getFrameUrl(index + 1);
+          })(nextIndex++);
         }
       }
-      step();
+
+      loadNextFrames();
     });
   }
 
@@ -592,12 +602,10 @@
 
   (async function init() {
     try {
-      var images = await preloadAllFrames();
-      await processAllFrames(images);
+      await preloadAllFrames();
     } catch (err) {
       console.warn('Frame preload/process error:', err);
     }
-    preloadDone = true;
     setLoaderProgress(1);
     updateScrollScene();
     // Beri jeda singkat agar bar 100% terlihat sebelum loader hilang

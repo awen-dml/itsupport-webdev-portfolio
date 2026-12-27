@@ -35,7 +35,7 @@ Dibangun secara murni (**Zero-Framework / Vanilla**) tanpa ketergantungan *libra
   - Dilengkapi pendeteksi preferensi sistem dan penyimpanan status tema via `localStorage`.
   - Transisi warna yang halus menggunakan variabel CSS (*CSS Custom Properties*).
 - 🎬 **Canvas Scroll-Driven 3D Frame Animation**
-  - Animasi visual berbasis *scroll scrubbing* interaktif pada hero section menggunakan HTML5 Canvas API (40 rangkaian *frame* gambar) yang dioptimasi dengan caching memori dan throttle *requestAnimationFrame*.
+  - Animasi visual berbasis *scroll scrubbing* interaktif pada hero section menggunakan HTML5 Canvas API (40 frame WebP) yang dimuat bertahap, dibatasi empat koneksi, dan diproses setelah masing-masing frame tersedia.
 - ⚡ **Zero-Framework & Ultra Ringan**
   - Tidak memerlukan proses *bundling* (*webpack*, *vite*, atau *npm build*). Kode HTML, CSS, dan JavaScript murni langsung dieksekusi di *browser*.
 - 📝 **Technical Notes & Real-world Case Studies**
@@ -67,17 +67,17 @@ itsupport-webdev-portfolio/
 ├── assets/
 │   ├── css/
 │   │   └── style.css             # Stylesheet utama & variabel tema (dark/light)
-│   ├── frames/                   # Rangkaian gambar frame (frame_001.png s/d frame_040.png)
-│   │   ├── frame_001.png
+│   ├── frames/                   # Frame WebP untuk animasi (dengan PNG sebagai aset cadangan)
+│   │   ├── frame_001.webp
 │   │   └── ...                   # Frame aset untuk hero 3D canvas animation
-│   ├── img/                      # Aset gambar proyek & media portofolio
+│   ├── img/                      # Aset gambar; WebP digunakan dengan PNG/JPG sebagai fallback
 │   │   ├── awen.ico              # Favicon
 │   │   ├── awen.png              # Foto avatar / logo
-│   │   ├── awenvault.PNG         # Preview proyek AwenVault
-│   │   ├── lambu.PNG             # Preview proyek Lambu Fullstack
-│   │   ├── ruangusaha.PNG        # Preview proyek Ruang Usaha
-│   │   ├── rahmatportfo.PNG      # Preview proyek Web Portfolio
-│   │   └── og-cover.jpg          # Cover banner untuk Open Graph & social share
+│   │   ├── awenvault.webp        # Preview proyek AwenVault terkompresi
+│   │   ├── lambu.webp            # Preview proyek Lambu Fullstack terkompresi
+│   │   ├── ruangusaha.webp       # Preview proyek Ruang Usaha terkompresi
+│   │   ├── rahmatportfo.webp     # Preview proyek Web Portfolio terkompresi
+│   │   └── og-cover.webp         # Foto profil terkompresi
 │   └── js/
 │       └── script.js             # Skrip interaksi, Canvas frame engine, & preloader
 └── blog/                         # Technical Notes & Catatan Troubleshooting

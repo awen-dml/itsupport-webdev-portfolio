@@ -26,7 +26,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="assets/frames/frame_001.webp" type="image/webp" fetchpriority="high">
 
 <script>
   (function () {
@@ -162,7 +164,10 @@
 
     <div class="about-grid">
       <div class="about-portrait reveal">
-        <img src="assets/img/og-cover.jpg" alt="Foto Awen" loading="lazy" width="600" height="750">
+        <picture>
+          <source srcset="assets/img/og-cover.webp" type="image/webp">
+          <img src="assets/img/og-cover.jpg" alt="Foto Awen" loading="lazy" decoding="async" width="600" height="750">
+        </picture>
       </div>
 
       <div class="about-text-column reveal">
@@ -248,7 +253,10 @@
       <article class="project-row reveal">
         <div class="project-image-wrap">
           <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/awenvault.PNG" alt="AwenVault Preview" loading="lazy" width="800" height="450">
+          <picture>
+            <source srcset="assets/img/awenvault.webp" type="image/webp">
+            <img src="assets/img/awenvault.PNG" alt="AwenVault Preview" loading="lazy" decoding="async" width="800" height="450">
+          </picture>
         </div>
         <div class="project-info">
           <span class="project-num">01 / REPOSITORY</span>
@@ -269,7 +277,10 @@
       <article class="project-row reveal">
         <div class="project-image-wrap">
           <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/lambu.PNG" alt="Lambu Application Preview" loading="lazy" width="800" height="450">
+          <picture>
+            <source srcset="assets/img/lambu.webp" type="image/webp">
+            <img src="assets/img/lambu.PNG" alt="Lambu Application Preview" loading="lazy" decoding="async" width="800" height="450">
+          </picture>
         </div>
         <div class="project-info">
           <span class="project-num">02 / FULLSTACK</span>
@@ -290,7 +301,10 @@
       <article class="project-row reveal">
         <div class="project-image-wrap">
           <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/ruangusaha.PNG" alt="Ruang Usaha Preview" loading="lazy" width="800" height="450">
+          <picture>
+            <source srcset="assets/img/ruangusaha.webp" type="image/webp">
+            <img src="assets/img/ruangusaha.PNG" alt="Ruang Usaha Preview" loading="lazy" decoding="async" width="800" height="450">
+          </picture>
         </div>
         <div class="project-info">
           <span class="project-num">03 / COMMERCE</span>
@@ -311,7 +325,10 @@
       <article class="project-row reveal">
         <div class="project-image-wrap">
           <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-          <img src="assets/img/rahmatportfo.PNG" alt="Portfolio Preview" loading="lazy" width="800" height="450">
+          <picture>
+            <source srcset="assets/img/rahmatportfo.webp" type="image/webp">
+            <img src="assets/img/rahmatportfo.PNG" alt="Portfolio Preview" loading="lazy" decoding="async" width="800" height="450">
+          </picture>
         </div>
         <div class="project-info">
           <span class="project-num">04 / PERSONAL</span>
