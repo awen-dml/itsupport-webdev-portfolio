@@ -1222,6 +1222,22 @@ ul, ol {
   margin: 48px auto 0;
 }
 
+.js .blog-card.reveal {
+  transition-duration: 900ms;
+}
+
+.blog-card.reveal:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.blog-card.reveal:nth-child(3) {
+  transition-delay: 240ms;
+}
+
+.blog-card.reveal:nth-child(4) {
+  transition-delay: 360ms;
+}
+
 /* Single Article */
 .article-wrap {
   width: 100%;
@@ -1365,6 +1381,35 @@ ul, ol {
   .navbar {
     padding: 18px var(--pad-x);
   }
+  .hero__title {
+    font-size: clamp(0.95rem, 6.2vw, 2.8rem);
+    line-height: 1.02;
+  }
+  .page-hero__title {
+    font-size: clamp(1.25rem, 7vw, 3.25rem);
+  }
+  .contact-footer {
+    min-height: auto;
+    padding: 88px var(--pad-x) 28px;
+  }
+  .contact-footer__center {
+    width: 100%;
+    gap: 22px;
+  }
+  .contact-footer__title {
+    width: 100%;
+    font-size: clamp(1rem, 6.7vw, 3rem);
+  }
+  .contact-footer__lead,
+  .contact-footer__buttons {
+    width: 100%;
+  }
+  .page-hero {
+    padding: 112px var(--pad-x) 48px;
+  }
+  .blog-section {
+    padding: 48px var(--pad-x) 72px;
+  }
   .nav-toggle {
     display: flex;
   }
@@ -1427,6 +1472,12 @@ ul, ol {
   .exp-row {
     grid-template-columns: 1fr;
   }
+  .blog-grid {
+    gap: 18px;
+  }
+  .blog-card__meta {
+    flex-wrap: wrap;
+  }
   .showcase-row--reverse .showcase-media,
   .showcase-row--reverse .showcase-body {
     order: initial;
@@ -1446,13 +1497,16 @@ ul, ol {
 }
 
 @media screen and (max-width: 479px) {
-  .hero__title {
-    font-size: clamp(2.1rem, 10vw, 2.8rem);
-    line-height: 1.02;
+  .hero__display-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
   .hero__accent {
-    font-size: 1.25rem;
-    top: 54%;
+    position: static;
+    transform: rotate(-9deg);
+    font-size: 1rem;
   }
   .hero__lead {
     font-size: 0.94rem;
@@ -1472,7 +1526,7 @@ ul, ol {
     grid-template-columns: 1fr;
   }
   .blog-card {
-    padding: 24px;
+    padding: 20px;
   }
 }
 
@@ -1486,6 +1540,9 @@ ul, ol {
   .js .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .js .blog-card.reveal {
     transition: none;
   }
   .cta-band__line {
